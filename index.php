@@ -1,3 +1,23 @@
+<?php
+// session_start();
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
+session_start();
+
+$view = $_GET['view'] ?? 'session';
+
+if ($view == "session") {
+    if (isset($_SESSION['permohonan'])) {
+        $data = $_SESSION['permohonan'];
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>

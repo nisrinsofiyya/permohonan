@@ -58,6 +58,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: index.php");
         exit();
 
+        // simpan data ke session
+         $_SESSION['permohonan'] = $data;
+
     } else {
 
         echo "Validation successful!";
@@ -65,9 +68,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
 
-
 } else {
     echo "Please submit the form first.";
 }
 
-?>
+
