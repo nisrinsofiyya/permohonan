@@ -14,7 +14,21 @@ if ($conn->connect_error) {
     die("Database connection failed: " . $conn->connect_error);
 }
 
+// Add new columns if using the previous table
+$check = $conn->query("SHOW COLUMNS FROM permohonan LIKE 'no_kp'");
+if ($check->num_rows == 0) {
+    $conn->query("ALTER TABLE permohonan ADD no_kp VARCHAR(12)");
+}
 
+// DEFAULT DATA
+$data = [
+    "nama" => "",
+    "no_kp" => "",
+    "matrik" => "",
+    "tarikh" => "",
+    "masa" => "",
+    "tujuan" => "",
+];
 $view = $_GET['view'] ?? 'session';
 
 // mysql data
