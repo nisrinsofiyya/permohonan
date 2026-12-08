@@ -1,12 +1,20 @@
 <?php
+
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
 session_start();
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nama = $_POST['nama'] ?? '';
     $no_kp = $_POST['no_kp'] ?? '';
     $matrik = $_POST['matrik'] ?? '';
-    $makmal = $_POST['makmal'] ?? '';
     $tarikh = $_POST['tarikh'] ?? '';
     $tujuan = $_POST['tujuan'] ?? '';
 
@@ -14,7 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         'nama' => $nama,
         'no_kp' => $no_kp,
         'matrik' => $matrik,
-        'makmal' => $makmal,
         'tarikh' => $tarikh,
         'tujuan' => $tujuan
     ];
@@ -61,12 +68,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // simpan data ke session
          $_SESSION['permohonan'] = $data;
 
+         
+        foreach ($data as $key => $value) {
+
+        setcookie(
+             'matrik_' . $key,
+        (string)$value,
+        time() + 120,
+        '/'
+    );
+
+}
+
     } else {
 
         echo "Validation successful!";
 
     }
-
 
 } else {
     echo "Please submit the form first.";
