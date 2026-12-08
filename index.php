@@ -192,7 +192,7 @@ elseif ($view == "cookies") {
                 </div>
             <?php } ?>
 
-        </div>
+</div>
 
          <!-- PURPOSE -->
         <div class="mb-3">
