@@ -2,8 +2,30 @@
 <html>
 <head>
     <title>Borang Permohonan Cuti </title>
+    <!-- BOOTSTRAP 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet">
 </head>
 <body>
+
+<div class="container mt-4 mb-5">
+
+    <!-- THREE BUTTONS -->
+    <div class="d-flex justify-content-end gap-2 mb-4">
+
+        <a href="?view=session" class="btn btn-primary">
+            Session
+        </a>
+
+        <a href="?view=cookies" class="btn btn-success">
+            Cookies
+        </a>
+
+        <a href="?view=mysql" class="btn btn-dark">
+            MySQL
+        </a>
+
+</div>
 
 <h2>BORANG PERMOHONAN CUTI </h2>
 
